@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Clergy Directory</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-4">
+        <h1>Clergy Directory</h1>
+        
+        <!-- Navigation -->
+        <div class="mb-4">
+            <a href="/add" class="btn btn-primary">Add New Clergy</a>
+            <a href="/" class="btn btn-secondary">View All</a>
+        </div>
+        
+        <!-- Search Box -->
+        <div class="mb-4">
+            <input type="text" class="form-control" id="searchBox" placeholder="Search by name or church...">
+        </div>
+        
+        <!-- Clergy List -->
+        <div class="row" id="clergyList">
+            {% if clergy %}
+                {% for member in clergy %}
+                <div class="col-md-4 mb-3">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ member.name }}</h5>
+                            <p class="card-text">
+                                <strong>Church:</strong> {{ member.church }}<br>
+                            
+                                <strong>Email:</strong> {{ member.email }}<br>
+                                <strong>Phone:</strong> {{ member.phone }}
+                            </p>
+                            <button class="btn btn-sm btn-warning">Edit</button>
+                            <button class="btn btn-sm btn-danger">Delete</button>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p>No clergy members added yet.</p>
+            {% endif %}
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
